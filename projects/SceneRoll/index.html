@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SceneRoll: Stable unbounded 3D Gaussian scene generation with Diffusion Forcing.">
+  <meta name="keywords" content="Diffusion Forcing, 3D Gaussian Splatting, scene generation, unbounded scenes, scene completion, scene extension">
+  <title>SceneRoll: Stable Unbounded 3D Gaussian Scene Generation with Diffusion Forcing</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,700|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu" id="navMenu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">More Research</a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://www.niessnerlab.org/">TUM Visual Computing</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">SceneRoll: Stable Unbounded 3D Gaussian Scene Generation with Diffusion Forcing</h1>
+      <!-- TODO: venue once accepted -->
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Leo Keber</span>,
+        <span class="author-block"><a href="https://niessnerlab.org/members/matthias_niessner/profile.html">Matthias Nie&szlig;ner</a></span>,
+        <span class="author-block"><a href="https://ychgoaround.github.io/">Yu Chi</a></span>
+      </div>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Technical University of Munich</span>
+      </div>
+      <div class="publication-links">
+        <!-- TODO: paper / arXiv / code links -->
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-disabled" title="coming soon"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-disabled" title="coming soon"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark" href="https://github.com/LeoKeber/SceneRoll" target="_blank"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+        <span class="link-block"><a class="button is-normal is-rounded is-dark is-disabled" title="coming soon"><span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video autoplay muted loop playsinline class="rounded">
+        <source src="static/videos/teaser_flyover.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered tldr">
+        <span class="sr">SceneRoll</span> generates 3D Gaussian scenes of arbitrary size window by window, keeping overlapping regions revisable
+        until their last window. A single model generates, completes, and extends scenes.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            We propose SceneRoll, a Diffusion Forcing model for unbounded indoor 3D Gaussian scene generation. Existing methods for large-scale
+            3D scene generation generate scenes by conditioning each new window on previously generated content that remains fixed.
+            Errors in earlier windows therefore cannot be corrected and propagate to later ones. To generate scenes of
+            arbitrary size, we apply Diffusion Forcing to a dense latent canvas of 3D scenes, assigning an individual noise level to every
+            token. This allows overlapping regions to remain partially noisy, such that existing content can still be refined while new
+            windows are generated. To this end, we introduce a wavefront sampler that traverses the scene at a constant cost per window,
+            together with Wavefront Forcing, a training scheme that matches the noise levels seen during training to those of the sampler.
+            As a result, a single model supports unconditional generation, scene completion, and scene extension. Through extensive
+            experiments, we demonstrate that SceneRoll significantly improves visual quality over prior work, with substantially reduced
+            drift over the evaluated distances from the initial window.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--VIDEO_SECTION
+<section class="section" id="video">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <!-- TODO: replace with the YouTube embed once uploaded -->
+        <video controls preload="metadata" playsinline class="rounded" style="width:100%" poster="static/images/video_poster.jpg">
+          <source src="static/videos/sceneroll_video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+VIDEO_SECTION-->
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method Overview</h2>
+    <img src="static/images/method.jpg" alt="SceneRoll overview: dense latent canvas, Diffusion Forcing training with Wavefront Forcing, wavefront sampler" class="figure">
+    <div class="content has-text-justified method-text">
+      <p>
+        <strong>Dense latent canvas.</strong> We cover a house with 4&nbsp;m tiles and encode each tile with the frozen TRELLIS encoder.
+        Latents and occupancy are stored in every voxel of a dense canvas, so that geometry and appearance are denoised jointly.
+      </p>
+      <p>
+        <strong>Diffusion Forcing.</strong> We train a transformer on windows of this canvas in which every token has its own noise level.
+        The noise-level map is drawn from a mixture of independent, shared, wavefront, and completion maps; the map alone selects the task.
+        <em>Wavefront Forcing</em> adds the maps of the sampler to training, matching the noise levels seen during training to those
+        during generation.
+      </p>
+      <p>
+        <strong>Wavefront sampler.</strong> During generation, the model processes half-overlapping windows one anti-diagonal at a time.
+        Overlaps are averaged, and every cell stays partially noisy until its last window, so existing content can still be refined
+        while new windows are generated. The cost per window is constant. The frozen TRELLIS decoder converts each tile into 3D Gaussians.
+      </p>
+    </div>
+    <video autoplay muted loop playsinline class="rounded">
+      <source src="static/videos/wavefront.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <h3 class="title is-4">Unconditional Generation</h3>
+    <div class="content has-text-justified">
+      <p>Compared to prior work, our furniture is complete and textured, and the model also synthesizes thin structures.</p>
+    </div>
+    <video autoplay muted loop playsinline class="rounded">
+      <source src="static/videos/uncond.mp4" type="video/mp4">
+    </video>
+
+    <h3 class="title is-4">Scene Completion on ScanNet++</h3>
+    <div class="content has-text-justified">
+      <p>The same model completes scenes, with a partial input as clean context. On real ScanNet++ scans, unseen during training,
+         it furnishes the unknown part with fitting, textured furniture. Drag the sliders to compare each method (right) with the
+         ground truth (left); the orange box marks the known part given as input.</p>
+    </div>
+    <div class="cmp-wide">
+      <h4 class="title is-5 cmp-rowlabel">Scene 1: 25&nbsp;% of the scan known</h4>
+      <div class="columns is-variable is-1 cmp-row">
+          <div class="column">
+            <div class="bal-container" data-start="33">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_wf3dbox.mp4" type="video/mp4"></video><span class="bal-label r">WorldFlow3D</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container" data-start="33">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_ggptbox.mp4" type="video/mp4"></video><span class="bal-label r">GaussianGPT</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container" data-start="33">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_wgbox.mp4" type="video/mp4"></video><span class="bal-label r">WorldGrow</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container" data-start="33">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_oursbox.mp4" type="video/mp4"></video><span class="bal-label r">SceneRoll (ours)</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c065_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+      </div>
+      <h4 class="title is-5 cmp-rowlabel">Scene 2: 50&nbsp;% of the scan known</h4>
+      <div class="columns is-variable is-1 cmp-row">
+          <div class="column">
+            <div class="bal-container">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_wf3dbox.mp4" type="video/mp4"></video><span class="bal-label r">WorldFlow3D</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_ggptbox.mp4" type="video/mp4"></video><span class="bal-label r">GaussianGPT</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_wgbox.mp4" type="video/mp4"></video><span class="bal-label r">WorldGrow</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="bal-container">
+              <div class="bal-after"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_oursbox.mp4" type="video/mp4"></video><span class="bal-label r">SceneRoll (ours)</span></div>
+              <div class="bal-before"><div class="bal-before-inset"><video autoplay muted loop playsinline preload="auto"><source src="static/videos/snpp/c043_gtbox.mp4" type="video/mp4"></video><span class="bal-label l">GT</span></div></div>
+              <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <h3 class="title is-4">Scene Extension</h3>
+    <div class="content has-text-justified">
+      <p>We extend scenes window by window. Far from the first window, GaussianGPT's scenes break apart and WorldGrow's show little
+         texture, while ours keep a consistent style.</p>
+    </div>
+    <video autoplay muted loop playsinline class="rounded">
+      <source src="static/videos/extension.mp4" type="video/mp4">
+    </video>
+
+    <h3 class="title is-4">Large Scenes</h3>
+    <div class="content has-text-justified">
+      <p>A 126&nbsp;&times;&nbsp;50&nbsp;m scene, generated window by window</p>
+    </div>
+    <video autoplay muted loop playsinline preload="auto" poster="static/images/large_s126_v4_poster.jpg" class="rounded">
+      <source src="static/videos/large_s126_v4.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{keber2026sceneroll,
+  title  = {{SceneRoll}: Stable Unbounded {3D} Gaussian Scene Generation with Diffusion Forcing},
+  author = {Keber, Leo and Nie{\ss}ner, Matthias and Chi, Yu},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered is-size-7">
+      <p>Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+         (<a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="static/js/slider.js"></script>
+<script>
+  document.querySelectorAll('.navbar-burger').forEach(b => b.addEventListener('click', () => {
+    b.classList.toggle('is-active'); document.getElementById(b.dataset.target).classList.toggle('is-active');
+  }));
+</script>
+</body>
+</html>

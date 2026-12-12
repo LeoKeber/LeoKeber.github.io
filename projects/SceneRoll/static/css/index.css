@@ -1,0 +1,47 @@
+/* SceneRoll project page; layout after the Nerfies template, colours from the paper (primary #294F94). */
+:root { --sr-blue: #294F94; --sr-text: #222222; --sr-muted: #6E6E6E; }
+body { font-family: 'Noto Sans', sans-serif; color: var(--sr-text); background: #ffffff; }
+.title, .publication-title { font-family: 'Google Sans', sans-serif; }
+.publication-title { color: var(--sr-text); line-height: 1.25; }
+.publication-authors { font-family: 'Google Sans', sans-serif; margin-top: .4rem; }
+.publication-authors a { color: var(--sr-blue) !important; }
+.author-block { display: inline-block; }
+.placeholder { color: #B2182B; }
+.publication-links { margin-top: 1.2rem; }
+.link-block a { margin: .3rem .2rem; }
+.button.is-dark { background-color: #363636; }
+.button.is-disabled { opacity: .45; pointer-events: none; }
+.hero.teaser .hero-body { padding-top: 0; padding-bottom: 2.5rem; }
+.tldr { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.5; color: var(--sr-text); }
+.sr { color: var(--sr-text) !important; font-weight: 700 !important; }
+video, .figure { width: 100%; display: block; }
+.rounded { border-radius: 8px; }
+.figure { max-width: 1200px; margin: 0 auto 1.5rem; }
+.method-text { margin: 1rem 0 1.5rem; }
+.section h3.title { margin-top: 2.5rem; color: var(--sr-blue); }
+.section h3.title:first-of-type { margin-top: 1rem; }
+pre { background: #f5f5f5; }
+.footer { background: #fafafa; padding: 2rem 1.5rem; }
+@media (max-width: 768px) { .publication-title { font-size: 2rem !important; } }
+/* ScanNet++ completion sliders (mechanism after the GenRecon page). Left = GT (clipped layer), right = method (full layer). */
+.cmp-wide { margin-top: 1rem; }
+.cmp-row { margin-bottom: 1.2rem !important; }
+.cmp-rowlabel { font-family: 'Google Sans', sans-serif; color: var(--sr-text); margin: 1.2rem 0 .6rem !important; }
+.cmp-cap { text-align: center; font-size: .9rem; color: var(--sr-muted); margin-top: .3rem; }
+.cmp-cap.ours { color: var(--sr-blue); font-weight: 600; }
+.cmp-plain video { width: 100%; display: block; border-radius: 6px; }
+.bal-container { position: relative; overflow: hidden; cursor: ew-resize; user-select: none; -webkit-user-select: none; border-radius: 6px; }
+.bal-after video { display: block; width: 100%; height: auto; }
+.bal-before { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; width: 50%; }
+.bal-before-inset { position: relative; }
+.bal-before-inset video { display: block; width: 100%; height: auto; }
+.bal-handle { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 3px; background: #9A9A9A; pointer-events: none; }
+.bal-handle::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px;
+  border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.handle-left-arrow, .handle-right-arrow { position: absolute; top: 50%; width: 0; height: 0; }
+.handle-left-arrow { left: 50%; transform: translate(-190%, -50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 7px solid #555; }
+.handle-right-arrow { left: 50%; transform: translate(90%, -50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid #555; }
+.bal-label { position: absolute; top: 8px; padding: 2px 8px; background: rgba(0,0,0,.5); color: white; font-size: 12px; border-radius: 4px; pointer-events: none; white-space: nowrap; }
+.bal-label.l { left: 8px; } .bal-label.r { right: 8px; }
+.bal-container, .cmp-plain video { border: 2px solid var(--sr-blue); border-radius: 6px; box-sizing: border-box; }
+.bal-container { aspect-ratio: 1 / 1; } .cmp-plain video { aspect-ratio: 1 / 1; object-fit: cover; }
